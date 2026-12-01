@@ -155,7 +155,7 @@
 						"spark.dynamicAllocation.enabled": "false",
 						"spark.dynamicAllocation.minExecutors": "2",
 						"spark.dynamicAllocation.maxExecutors": "2",
-						"spark.autotune.trackingId": "3ca736ae-bee9-4747-b7e6-323d67175115"
+						"spark.autotune.trackingId": "37dd90cd-8d4b-4aca-b8cb-5a3c51f66cb7"
 					}
 				},
 				"metadata": {
@@ -180,13 +180,15 @@
 						"sparkVersion": "3.5",
 						"nodeCount": 10,
 						"cores": 4,
-						"memory": 28
+						"memory": 28,
+						"automaticScaleJobs": false
 					},
 					"sessionKeepAliveTimeout": 30
 				},
 				"cells": [
 					{
 						"cell_type": "code",
+						"metadata": {},
 						"source": [
 							"import pandas as pd\n",
 							"df =pd.read_csv('abfss://bronze@storageacsales.dfs.core.windows.net/Customers.csv')\n",
@@ -199,17 +201,19 @@
 							"df['State'] = df['City'].map(city_to_state).fillna(df['State'])\n",
 							"print(df)\n",
 							"\n",
+							"spark_df = spark.createDataFrame(df)\n",
 							"\n",
 							"spark_df.write \\\n",
 							"    .mode(\"overwrite\") \\\n",
 							"    .option(\"header\", \"true\") \\\n",
-							"    .csv(\"abfss://silver@storageacsales.dfs.core.windows.net/Customers_cleaned\")"
+							"    .csv('abfss://bronze@storageacsales.dfs.core.windows.net/Output/CustomersTest')"
 						],
 						"outputs": [],
-						"execution_count": 23
+						"execution_count": 36
 					},
 					{
 						"cell_type": "code",
+						"metadata": {},
 						"source": [
 							"import pandas as pd\n",
 							"df =pd.read_csv('abfss://bronze@storageacsales.dfs.core.windows.net/Output/Customers.csv')\n",
@@ -227,6 +231,7 @@
 					},
 					{
 						"cell_type": "code",
+						"metadata": {},
 						"source": [
 							""
 						],
