@@ -18,7 +18,7 @@
 				"spark.dynamicAllocation.enabled": "false",
 				"spark.dynamicAllocation.minExecutors": "2",
 				"spark.dynamicAllocation.maxExecutors": "2",
-				"spark.autotune.trackingId": "297db40f-04c0-414c-b729-a36bf4908230"
+				"spark.autotune.trackingId": "601506cf-5116-4955-90ef-182dcd87844d"
 			}
 		},
 		"metadata": {
@@ -54,16 +54,32 @@
 				"source": [
 					"import pandas as pd\n",
 					"df =pd.read_csv('abfss://bronze@storageacsales.dfs.core.windows.net/Customers.csv')\n",
-					"city_to_state ={\n",
+					"city_to_state={\n",
 					"    'Mumbai': 'MH',\n",
 					"    'Pune': 'MH',\n",
 					"    'Delhi': 'DL',\n",
 					"    'Bengaluru': 'KA'\n",
 					"}\n",
-					"df(State)=df(City).df(city_to_state)\n",
+					"df['State'] = df['City'].map(city_to_state).fillna(df['State'])\n",
 					"print(df)"
 				],
-				"execution_count": 8
+				"execution_count": 15
+			},
+			{
+				"cell_type": "code",
+				"source": [
+					"import pandas as pd\n",
+					"df =pd.read_csv('abfss://bronze@storageacsales.dfs.core.windows.net/Output/Customers.csv')\n",
+					"city_to_state={\n",
+					"    'Mumbai': 'MH',\n",
+					"    'Pune': 'MH',\n",
+					"    'Delhi': 'DL',\n",
+					"    'Bengaluru': 'KA'\n",
+					"}\n",
+					"df['State'] = df['City'].map(city_to_state).fillna(df['State'])\n",
+					"print(df)"
+				],
+				"execution_count": null
 			}
 		]
 	}
