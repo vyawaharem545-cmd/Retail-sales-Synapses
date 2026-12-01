@@ -18,7 +18,7 @@
 				"spark.dynamicAllocation.enabled": "false",
 				"spark.dynamicAllocation.minExecutors": "2",
 				"spark.dynamicAllocation.maxExecutors": "2",
-				"spark.autotune.trackingId": "3ca736ae-bee9-4747-b7e6-323d67175115"
+				"spark.autotune.trackingId": "ad990587-2550-4b46-b03d-7162fbecc80b"
 			}
 		},
 		"metadata": {
@@ -67,9 +67,9 @@
 					"spark_df.write \\\n",
 					"    .mode(\"overwrite\") \\\n",
 					"    .option(\"header\", \"true\") \\\n",
-					"    .csv(\"abfss://silver@storageacsales.dfs.core.windows.net/Customers_cleaned\")"
+					"    .csv('abfss://bronze@storageacsales.dfs.core.windows.net/Customers_cleaned')"
 				],
-				"execution_count": 23
+				"execution_count": 24
 			},
 			{
 				"cell_type": "code",
