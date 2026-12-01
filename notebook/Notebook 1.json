@@ -1,0 +1,63 @@
+{
+	"name": "Notebook 1",
+	"properties": {
+		"nbformat": 4,
+		"nbformat_minor": 2,
+		"bigDataPool": {
+			"referenceName": "azsynapsecp",
+			"type": "BigDataPoolReference"
+		},
+		"sessionProperties": {
+			"driverMemory": "28g",
+			"driverCores": 4,
+			"executorMemory": "28g",
+			"executorCores": 4,
+			"numExecutors": 2,
+			"runAsWorkspaceSystemIdentity": false,
+			"conf": {
+				"spark.dynamicAllocation.enabled": "false",
+				"spark.dynamicAllocation.minExecutors": "2",
+				"spark.dynamicAllocation.maxExecutors": "2",
+				"spark.autotune.trackingId": "49ac3e46-5970-4dbb-9321-adc1100a3ac9"
+			}
+		},
+		"metadata": {
+			"saveOutput": true,
+			"synapse_widget": {
+				"version": "0.1"
+			},
+			"enableDebugMode": false,
+			"language_info": {
+				"name": "python"
+			},
+			"a365ComputeOptions": {
+				"id": "/subscriptions/d2a53cb5-86ab-44cc-80da-5c22de552e57/resourceGroups/az_cp_resource/providers/Microsoft.Synapse/workspaces/az-cp-work-synapse/bigDataPools/azsynapsecp",
+				"name": "azsynapsecp",
+				"type": "Spark",
+				"endpoint": "https://az-cp-work-synapse.dev.azuresynapse.net/livyApi/versions/2019-11-01-preview/sparkPools/azsynapsecp",
+				"auth": {
+					"type": "AAD",
+					"authResource": "https://dev.azuresynapse.net",
+					"authHeader": null
+				},
+				"sparkVersion": "3.5",
+				"nodeCount": 10,
+				"cores": 4,
+				"memory": 28,
+				"extraHeader": null
+			},
+			"sessionKeepAliveTimeout": 30
+		},
+		"cells": [
+			{
+				"cell_type": "code",
+				"source": [
+					"import pandas as pd\n",
+					"df =pd.read_csv('https://storageacsales.blob.core.windows.net/bronze/Output/Customers.csv')\n",
+					"print(df.head())"
+				],
+				"execution_count": 2
+			}
+		]
+	}
+}
