@@ -155,7 +155,7 @@
 						"spark.dynamicAllocation.enabled": "false",
 						"spark.dynamicAllocation.minExecutors": "2",
 						"spark.dynamicAllocation.maxExecutors": "2",
-						"spark.autotune.trackingId": "601506cf-5116-4955-90ef-182dcd87844d"
+						"spark.autotune.trackingId": "3ca736ae-bee9-4747-b7e6-323d67175115"
 					}
 				},
 				"metadata": {
@@ -197,10 +197,16 @@
 							"    'Bengaluru': 'KA'\n",
 							"}\n",
 							"df['State'] = df['City'].map(city_to_state).fillna(df['State'])\n",
-							"print(df)"
+							"print(df)\n",
+							"\n",
+							"\n",
+							"spark_df.write \\\n",
+							"    .mode(\"overwrite\") \\\n",
+							"    .option(\"header\", \"true\") \\\n",
+							"    .csv(\"abfss://silver@storageacsales.dfs.core.windows.net/Customers_cleaned\")"
 						],
 						"outputs": [],
-						"execution_count": 15
+						"execution_count": 23
 					},
 					{
 						"cell_type": "code",
@@ -215,6 +221,14 @@
 							"}\n",
 							"df['State'] = df['City'].map(city_to_state).fillna(df['State'])\n",
 							"print(df)"
+						],
+						"outputs": [],
+						"execution_count": null
+					},
+					{
+						"cell_type": "code",
+						"source": [
+							""
 						],
 						"outputs": [],
 						"execution_count": null
