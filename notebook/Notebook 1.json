@@ -18,7 +18,7 @@
 				"spark.dynamicAllocation.enabled": "false",
 				"spark.dynamicAllocation.minExecutors": "2",
 				"spark.dynamicAllocation.maxExecutors": "2",
-				"spark.autotune.trackingId": "d778f9ce-4123-4582-ad0e-aaccc63724ed"
+				"spark.autotune.trackingId": "cd266ca3-965b-4b73-bdc5-73fe32d12ca9"
 			}
 		},
 		"metadata": {
@@ -71,7 +71,7 @@
 					"    .option(\"header\", \"true\") \\\n",
 					"    .csv('abfss://bronze@storageacsales.dfs.core.windows.net/Output/CustomersTest')"
 				],
-				"execution_count": 41
+				"execution_count": 42
 			},
 			{
 				"cell_type": "code",
