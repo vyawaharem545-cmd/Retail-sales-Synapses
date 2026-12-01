@@ -18,15 +18,16 @@
 				"spark.dynamicAllocation.enabled": "false",
 				"spark.dynamicAllocation.minExecutors": "2",
 				"spark.dynamicAllocation.maxExecutors": "2",
-				"spark.autotune.trackingId": "49ac3e46-5970-4dbb-9321-adc1100a3ac9"
+				"spark.autotune.trackingId": "297db40f-04c0-414c-b729-a36bf4908230"
 			}
 		},
 		"metadata": {
 			"saveOutput": true,
-			"synapse_widget": {
-				"version": "0.1"
-			},
 			"enableDebugMode": false,
+			"kernelspec": {
+				"name": "synapse_pyspark",
+				"display_name": "Synapse PySpark"
+			},
 			"language_info": {
 				"name": "python"
 			},
@@ -37,14 +38,13 @@
 				"endpoint": "https://az-cp-work-synapse.dev.azuresynapse.net/livyApi/versions/2019-11-01-preview/sparkPools/azsynapsecp",
 				"auth": {
 					"type": "AAD",
-					"authResource": "https://dev.azuresynapse.net",
-					"authHeader": null
+					"authResource": "https://dev.azuresynapse.net"
 				},
 				"sparkVersion": "3.5",
 				"nodeCount": 10,
 				"cores": 4,
 				"memory": 28,
-				"extraHeader": null
+				"automaticScaleJobs": false
 			},
 			"sessionKeepAliveTimeout": 30
 		},
@@ -53,10 +53,17 @@
 				"cell_type": "code",
 				"source": [
 					"import pandas as pd\n",
-					"df =pd.read_csv('https://storageacsales.blob.core.windows.net/bronze/Output/Customers.csv')\n",
-					"print(df.head())"
+					"df =pd.read_csv('abfss://bronze@storageacsales.dfs.core.windows.net/Customers.csv')\n",
+					"city_to_state ={\n",
+					"    'Mumbai': 'MH',\n",
+					"    'Pune': 'MH',\n",
+					"    'Delhi': 'DL',\n",
+					"    'Bengaluru': 'KA'\n",
+					"}\n",
+					"df(State)=df(City).df(city_to_state)\n",
+					"print(df)"
 				],
-				"execution_count": 2
+				"execution_count": 8
 			}
 		]
 	}
