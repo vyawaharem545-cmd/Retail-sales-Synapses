@@ -18,7 +18,7 @@
 				"spark.dynamicAllocation.enabled": "false",
 				"spark.dynamicAllocation.minExecutors": "2",
 				"spark.dynamicAllocation.maxExecutors": "2",
-				"spark.autotune.trackingId": "cd266ca3-965b-4b73-bdc5-73fe32d12ca9"
+				"spark.autotune.trackingId": "b8ed3aab-a48e-4421-ab61-d43cc84611f6"
 			}
 		},
 		"metadata": {
@@ -71,7 +71,7 @@
 					"    .option(\"header\", \"true\") \\\n",
 					"    .csv('abfss://bronze@storageacsales.dfs.core.windows.net/Output/CustomersTest')"
 				],
-				"execution_count": 42
+				"execution_count": 2
 			},
 			{
 				"cell_type": "code",
@@ -87,7 +87,7 @@
 					"df['State'] = df['City'].map(city_to_state).fillna(df['State'])\n",
 					"print(df)"
 				],
-				"execution_count": null
+				"execution_count": 3
 			},
 			{
 				"cell_type": "code",
