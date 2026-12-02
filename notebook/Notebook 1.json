@@ -18,7 +18,7 @@
 				"spark.dynamicAllocation.enabled": "false",
 				"spark.dynamicAllocation.minExecutors": "2",
 				"spark.dynamicAllocation.maxExecutors": "2",
-				"spark.autotune.trackingId": "c6d8ebd7-5187-4184-b75c-3cba60ac902e"
+				"spark.autotune.trackingId": "49fed8a4-ec68-483a-a1cd-672a077d3016"
 			}
 		},
 		"metadata": {
