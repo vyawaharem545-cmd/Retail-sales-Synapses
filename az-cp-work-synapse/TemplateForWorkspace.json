@@ -30,15 +30,6 @@
 	},
 	"resources": [
 		{
-			"name": "[concat(parameters('workspaceName'), '/azsynapsecp')]",
-			"type": "Microsoft.Synapse/workspaces/bigDataPools",
-			"apiVersion": "2019-06-01-preview",
-			"properties": {
-				"annotations": []
-			},
-			"dependsOn": []
-		},
-		{
 			"name": "[concat(parameters('workspaceName'), '/AzureDataLakeStorage1')]",
 			"type": "Microsoft.Synapse/workspaces/linkedServices",
 			"apiVersion": "2019-06-01-preview",
@@ -155,7 +146,7 @@
 						"spark.dynamicAllocation.enabled": "false",
 						"spark.dynamicAllocation.minExecutors": "2",
 						"spark.dynamicAllocation.maxExecutors": "2",
-						"spark.autotune.trackingId": "37dd90cd-8d4b-4aca-b8cb-5a3c51f66cb7"
+						"spark.autotune.trackingId": "5a68cd21-1227-4922-9c3d-a6b391e0e575"
 					}
 				},
 				"metadata": {
@@ -190,6 +181,7 @@
 						"cell_type": "code",
 						"metadata": {},
 						"source": [
+							"# Data clean\n",
 							"import pandas as pd\n",
 							"df =pd.read_csv('abfss://bronze@storageacsales.dfs.core.windows.net/Customers.csv')\n",
 							"city_to_state={\n",
@@ -200,16 +192,18 @@
 							"}\n",
 							"df['State'] = df['City'].map(city_to_state).fillna(df['State'])\n",
 							"print(df)\n",
-							"\n",
+							"# Create and update changes\n",
 							"spark_df = spark.createDataFrame(df)\n",
 							"\n",
-							"spark_df.write \\\n",
+							"spark_df.coalesce(1).write \\\n",
 							"    .mode(\"overwrite\") \\\n",
 							"    .option(\"header\", \"true\") \\\n",
-							"    .csv('abfss://bronze@storageacsales.dfs.core.windows.net/Output/CustomersTest')"
+							"    .csv('abfss://bronze@storageacsales.dfs.core.windows.net/Output/CustomersTest')\n",
+							"\n",
+							""
 						],
 						"outputs": [],
-						"execution_count": 36
+						"execution_count": 12
 					},
 					{
 						"cell_type": "code",
