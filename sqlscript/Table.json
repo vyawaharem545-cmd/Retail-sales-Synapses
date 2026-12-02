@@ -2,7 +2,7 @@
 	"name": "Table",
 	"properties": {
 		"content": {
-			"query": "create database sales;\n\n",
+			"query": "create database sales;\ndescribe sales;\n\n",
 			"metadata": {
 				"language": "sql"
 			},
