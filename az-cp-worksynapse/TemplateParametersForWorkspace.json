@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"workspaceName": {
+			"value": "az-cp-worksynapse"
+		},
+		"AzureDataLakeStorage1_accountKey": {
+			"value": ""
+		},
+		"az-cp-work-synapse-WorkspaceDefaultSqlServer_connectionString": {
+			"value": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=tcp:az-cp-work-synapse.sql.azuresynapse.net,1433;Initial Catalog=@{linkedService().DBName}"
+		},
+		"az-cp-worksynapse-WorkspaceDefaultSqlServer_connectionString": {
+			"value": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=tcp:az-cp-worksynapse.sql.azuresynapse.net,1433;Initial Catalog=@{linkedService().DBName}"
+		},
+		"AzureDataLakeStorage1_properties_typeProperties_url": {
+			"value": "https://storagersales.dfs.core.windows.net/"
+		},
+		"az-cp-work-synapse-WorkspaceDefaultStorage_properties_typeProperties_url": {
+			"value": "https://storagersales.dfs.core.windows.net/"
+		},
+		"az-cp-worksynapse-WorkspaceDefaultStorage_properties_typeProperties_url": {
+			"value": "https://storagersales.dfs.core.windows.net"
+		}
+	}
+}
