@@ -4,7 +4,7 @@
 		"nbformat": 4,
 		"nbformat_minor": 2,
 		"bigDataPool": {
-			"referenceName": "azsynapsecp",
+			"referenceName": "apachespark1",
 			"type": "BigDataPoolReference"
 		},
 		"sessionProperties": {
@@ -12,13 +12,13 @@
 			"driverCores": 4,
 			"executorMemory": "28g",
 			"executorCores": 4,
-			"numExecutors": 2,
+			"numExecutors": 1,
 			"runAsWorkspaceSystemIdentity": false,
 			"conf": {
-				"spark.dynamicAllocation.enabled": "false",
-				"spark.dynamicAllocation.minExecutors": "2",
+				"spark.dynamicAllocation.enabled": "true",
+				"spark.dynamicAllocation.minExecutors": "1",
 				"spark.dynamicAllocation.maxExecutors": "2",
-				"spark.autotune.trackingId": "2012c390-c4ff-40f9-a559-d60584f19e08"
+				"spark.autotune.trackingId": "224a77f5-71a6-4caa-bfe5-31a5d09f2337"
 			}
 		},
 		"metadata": {
@@ -32,12 +32,19 @@
 				"name": "python"
 			},
 			"a365ComputeOptions": {
-				"id": "/subscriptions/d2a53cb5-86ab-44cc-80da-5c22de552e57/resourceGroups/az_cp_resource/providers/Microsoft.Synapse/workspaces/az-cp-work-synapse/bigDataPools/azsynapsecp",
-				"name": "azsynapsecp",
+				"id": "/subscriptions/731932d7-8279-4171-94c4-907fdf23bed6/resourceGroups/az_cp_resource/providers/Microsoft.Synapse/workspaces/az-cp-worksynapse/bigDataPools/apachespark1",
+				"name": "apachespark1",
+				"type": "Spark",
+				"endpoint": "https://az-cp-worksynapse.dev.azuresynapse.net/livyApi/versions/2019-11-01-preview/sparkPools/apachespark1",
 				"auth": {
 					"type": "AAD",
 					"authResource": "https://dev.azuresynapse.net"
-				}
+				},
+				"sparkVersion": "3.5",
+				"nodeCount": 10,
+				"cores": 4,
+				"memory": 28,
+				"automaticScaleJobs": true
 			},
 			"sessionKeepAliveTimeout": 30
 		},
