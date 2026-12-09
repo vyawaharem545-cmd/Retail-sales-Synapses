@@ -2,12 +2,12 @@
 	"name": "Table",
 	"properties": {
 		"content": {
-			"query": "\n",
+			"query": "CREATE DATABASE sales;\n",
 			"metadata": {
 				"language": "sql"
 			},
 			"currentConnection": {
-				"databaseName": "default",
+				"databaseName": "sales",
 				"poolName": "Built-in"
 			},
 			"resultLimit": 5000
