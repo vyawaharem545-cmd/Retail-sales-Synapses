@@ -10,9 +10,9 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": "part-00000-e831f6d7-e382-4c4e-be32-596cb0a58b22-c000.csv",
-				"folderPath": "Output/CustomersTest",
-				"fileSystem": "bronze"
+				"fileName": "part-00000-7541fa0d-1314-492e-9079-2f1fc02a25d1-c000.csv",
+				"folderPath": "Customers_cleansed",
+				"fileSystem": "silver"
 			},
 			"columnDelimiter": ",",
 			"escapeChar": "\\",
