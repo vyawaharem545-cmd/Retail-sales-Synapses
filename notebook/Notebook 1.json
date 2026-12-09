@@ -18,7 +18,7 @@
 				"spark.dynamicAllocation.enabled": "false",
 				"spark.dynamicAllocation.minExecutors": "2",
 				"spark.dynamicAllocation.maxExecutors": "2",
-				"spark.autotune.trackingId": "e4e26946-df28-4993-b658-403579798175"
+				"spark.autotune.trackingId": "2012c390-c4ff-40f9-a559-d60584f19e08"
 			}
 		},
 		"metadata": {
@@ -34,17 +34,10 @@
 			"a365ComputeOptions": {
 				"id": "/subscriptions/d2a53cb5-86ab-44cc-80da-5c22de552e57/resourceGroups/az_cp_resource/providers/Microsoft.Synapse/workspaces/az-cp-work-synapse/bigDataPools/azsynapsecp",
 				"name": "azsynapsecp",
-				"type": "Spark",
-				"endpoint": "https://az-cp-work-synapse.dev.azuresynapse.net/livyApi/versions/2019-11-01-preview/sparkPools/azsynapsecp",
 				"auth": {
 					"type": "AAD",
 					"authResource": "https://dev.azuresynapse.net"
-				},
-				"sparkVersion": "3.5",
-				"nodeCount": 10,
-				"cores": 4,
-				"memory": 28,
-				"automaticScaleJobs": false
+				}
 			},
 			"sessionKeepAliveTimeout": 30
 		},
@@ -54,7 +47,7 @@
 				"source": [
 					"# Data clean\n",
 					"import pandas as pd\n",
-					"df =pd.read_csv('abfss://bronze@storageacsales.dfs.core.windows.net/Customers.csv')\n",
+					"df =pd.read_csv('abfss://bronze@storagersales.dfs.core.windows.net/Customers.csv')\n",
 					"city_to_state={\n",
 					"    'Mumbai': 'MH',\n",
 					"    'Pune': 'MH',\n",
