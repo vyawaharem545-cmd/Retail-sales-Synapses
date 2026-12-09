@@ -98,9 +98,9 @@
 				"typeProperties": {
 					"location": {
 						"type": "AzureBlobFSLocation",
-						"fileName": "part-00000-e831f6d7-e382-4c4e-be32-596cb0a58b22-c000.csv",
-						"folderPath": "Output/CustomersTest",
-						"fileSystem": "bronze"
+						"fileName": "part-00000-7541fa0d-1314-492e-9079-2f1fc02a25d1-c000.csv",
+						"folderPath": "Customers_cleansed",
+						"fileSystem": "silver"
 					},
 					"columnDelimiter": ",",
 					"escapeChar": "\\",
@@ -358,7 +358,7 @@
 						"          CustomerID as string,",
 						"          CustomerName as string,",
 						"          Gender as string,",
-						"          Age as integer,",
+						"          Age as string,",
 						"          City as string,",
 						"          State as string,",
 						"          JoinDate as date",
@@ -433,7 +433,7 @@
 						"spark.dynamicAllocation.enabled": "true",
 						"spark.dynamicAllocation.minExecutors": "1",
 						"spark.dynamicAllocation.maxExecutors": "2",
-						"spark.autotune.trackingId": "43d694ce-acb1-4e85-8f13-720bcc63004b"
+						"spark.autotune.trackingId": "3ce4bd70-0960-46e6-9e9a-43c6188d710b"
 					}
 				},
 				"metadata": {
@@ -458,15 +458,13 @@
 						"sparkVersion": "3.5",
 						"nodeCount": 10,
 						"cores": 4,
-						"memory": 28,
-						"automaticScaleJobs": true
+						"memory": 28
 					},
 					"sessionKeepAliveTimeout": 30
 				},
 				"cells": [
 					{
 						"cell_type": "code",
-						"metadata": {},
 						"source": [
 							"# Data clean\n",
 							"import pandas as pd\n",
@@ -492,7 +490,6 @@
 					},
 					{
 						"cell_type": "code",
-						"metadata": {},
 						"source": [
 							"import pandas as pd\n",
 							"df =pd.read_csv('abfss://bronze@storagersales.dfs.core.windows.net/Output/Customers.csv')\n",
@@ -510,7 +507,6 @@
 					},
 					{
 						"cell_type": "code",
-						"metadata": {},
 						"source": [
 							""
 						],
