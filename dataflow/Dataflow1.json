@@ -27,7 +27,7 @@
 				"          CustomerID as string,",
 				"          CustomerName as string,",
 				"          Gender as string,",
-				"          Age as integer,",
+				"          Age as string,",
 				"          City as string,",
 				"          State as string,",
 				"          JoinDate as date",
