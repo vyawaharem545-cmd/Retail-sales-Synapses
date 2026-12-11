@@ -2,7 +2,7 @@
 	"name": "Table",
 	"properties": {
 		"content": {
-			"query": "CREATE DATABASE sales;\n\n",
+			"query": "CREATE DATABASE sales;\n\nCREATE TABLE Customers\n(\n    CustomerID varchar(50),\n    CustomerName varchar(50),\n    Gender varchar(50),\n    Age INT,\n    City varchar(50),\n    State varchar(50),\n    JoinDate DATE\n)\n\n\n\nCOPY INTO dbo.Customers\nFROM 'https://storagersales.dfs.core.windows.net/bronze/Customers.csv'\nWITH (\n    FILE_TYPE = 'CSV',\n    CREDENTIAL = (IDENTITY = 'Shared Access Signature', SECRET = 'sv=2026-02-06&ss=bfqt&srt=sco&sp=rwdlacupyx&se=2026-12-12T02:02:51Z&st=2026-12-11T17:47:51Z&spr=https&sig=ek2%2FcCLyxLCMriI7fX9fJww54CDThIdCgb2NDlUOMQU%3D'),\n    FIRSTROW = 2\n);\n\n",
 			"metadata": {
 				"language": "sql"
 			},

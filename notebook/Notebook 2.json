@@ -17,7 +17,7 @@
 				"spark.dynamicAllocation.enabled": "true",
 				"spark.dynamicAllocation.minExecutors": "1",
 				"spark.dynamicAllocation.maxExecutors": "2",
-				"spark.autotune.trackingId": "7262918e-83d3-484e-9cce-e5bf0dc8c075"
+				"spark.autotune.trackingId": "3dbe5b9e-7215-4189-81a2-d98ea01b955c"
 			}
 		},
 		"metadata": {
@@ -55,11 +55,10 @@
 				},
 				"source": [
 					"from pyspark.sql import SparkSession\n",
-					"df = spark.read.parquet(\"abfss://silver@storagersales.dfs.core.windows.net/part-00000-e179db5b-665e-4ff6-a31e-ee8f0aa33956-c000.snappy.parquet\",\"abfss://silver@storagersales.dfs.core.windows.net/part-00000-922d566b-5392-4452-8dd0-815e2c809ce8-c000.snappy.parquet\")\n",
-					"df.show(n=25, truncate=True,vertical=False)\n",
+					"df = spark.read.parquet(\"abfss://silver@storagersales.dfs.core.windows.net/part-00000-e179db5b-665e-4ff6-a31e-ee8f0aa33956-c000.snappy.parquet\")\n",
 					""
 				],
-				"execution_count": 8
+				"execution_count": 1
 			}
 		]
 	}
