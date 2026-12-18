@@ -17,7 +17,7 @@
 				"spark.dynamicAllocation.enabled": "true",
 				"spark.dynamicAllocation.minExecutors": "1",
 				"spark.dynamicAllocation.maxExecutors": "2",
-				"spark.autotune.trackingId": "cfafcafe-93ec-4db4-999e-062149cab674"
+				"spark.autotune.trackingId": "6b38274a-16a4-4c06-a979-bc53acb9d7b4"
 			}
 		},
 		"metadata": {
@@ -54,26 +54,26 @@
 					"collapsed": false
 				},
 				"source": [
-					"import pandas as pd\n",
-					"df = pd.read_csv(\"abfss://bronze@storagersales.dfs.core.windows.net/Orders-2026-12-17.csv\")\n",
+					"# import pandas as pd\n",
+					"# df = pd.read_csv(\"abfss://bronze@storagersales.dfs.core.windows.net/Orders-2026-12-17.csv\")\n",
 					" \n",
-					"display(df)\n",
+					"# display(df)\n",
 					"\n",
-					"print(len(df))\n",
-					"duplicate_data = df.duplicated().any()\n",
-					"# display(df_new)\n",
-					"if duplicate_data:\n",
-					"    double_row = df[df.duplicated(keep=False)]\n",
-					"    print(double_row)\n",
-					"    df_new =df.drop_duplicates()\n",
-					"    print(df_new)\n",
-					"else:\n",
-					"    print(\"No Duplicate's\")\n",
+					"# print(len(df))\n",
+					"# duplicate_data = df.duplicated().any()\n",
+					"# # display(df_new)\n",
+					"# if duplicate_data:\n",
+					"#     double_row = df[df.duplicated(keep=False)]\n",
+					"#     print(double_row)\n",
+					"#     df_new =df.drop_duplicates()\n",
+					"#     print(df_new)\n",
+					"# else:\n",
+					"#     print(\"No Duplicate's\")\n",
 					"\n",
-					"print(len(df))\n",
+					"print(len(df_new))\n",
 					""
 				],
-				"execution_count": 3
+				"execution_count": 5
 			},
 			{
 				"cell_type": "code",
