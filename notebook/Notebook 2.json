@@ -17,7 +17,7 @@
 				"spark.dynamicAllocation.enabled": "true",
 				"spark.dynamicAllocation.minExecutors": "1",
 				"spark.dynamicAllocation.maxExecutors": "2",
-				"spark.autotune.trackingId": "9c9d57ee-3526-411e-9871-acccc2b5c263"
+				"spark.autotune.trackingId": "32ec7e57-5757-4335-8d79-66c3da76f028"
 			}
 		},
 		"metadata": {
@@ -59,27 +59,68 @@
 					" \n",
 					"display(df)\n",
 					"\n",
-					"print(len(df))\n",
+					"print('Row count of Orders Data:', len(df))\n",
 					"duplicate_data = df.duplicated().any()\n",
-					"print(duplicate_data)\n",
-					"display(df_new)\n",
+					"print(\"Number of duplicate data present: \", duplicate_data)\n",
+					"df_new = ''\n",
+					"# Display(\"df_new: \", df_new)\n",
 					"if duplicate_data:\n",
-					"     double_row = df[df.duplicated(keep=False)]\n",
-					"     print(double_row)\n",
-					"     df_new =df.drop_duplicates()\n",
-					"     print(df_new)\n",
+					"     duplicate_rows = df[df.duplicated(keep=False)]\n",
+					"     print(\"Duplicate rows present in Order: \",duplicate_rows)\n",
+					"     df_new =df.drop_duplicates(subset=[\"OrderID\"],keep=\"first\")\n",
+					"     print('Row count of Orders Data in New Table:'len(df_new))\n",
+					"     print('New Table: ', df_new)\n",
 					"else:\n",
-					"     print(\"No Duplicate's\")\n",
+					"     print(\"No Duplicate's Present!!\")\n",
 					" \n",
-					"print(len(df_new))\n",
-					"print(df_new)\n",
-					"df= df.drop(column=[\"_rescued_data\"])\n",
 					"\n",
 					"\n",
-					"df_new =df.dropna()\n",
-					"display(df_new)"
+					"# file_path = \"abfss://silver@storagersales.dfs.core.windows.net/Orders-remove-2026-12-18\"\n",
+					"\n",
+					"# df_new.write \\\n",
+					"#     .mode(\"overwrite\") \\\n",
+					"#     .option(\"header\", \"true\") \\\n",
+					"#     .format(\"csv\") \\\n",
+					"#     .save(file_path)\n",
+					"\n",
+					"# df= df.drop(column=[\"_rescued_data\"])\n",
+					"\n",
+					"# df_new =df.dropna()\n",
+					"# display(df_new)\n",
+					"\n",
+					"# df = df.filter(df['quantity'] >= 0)"
 				],
-				"execution_count": 28
+				"execution_count": 7
+			},
+			{
+				"cell_type": "code",
+				"source": [
+					"silver_path = \"abfss://silver@storagersales.dfs.core.windows.net/Orders-remove-2026-12-18\"\n",
+					"\n",
+					"df_new.write \\\n",
+					"    .mode(\"overwrite\") \\\n",
+					"    .option(\"header\", \"true\") \\\n",
+					"    .format(\"csv\") \\\n",
+					"    .save(silver_path)"
+				],
+				"execution_count": null
+			},
+			{
+				"cell_type": "code",
+				"source": [
+					"# Define destination path\n",
+					"silver_path = \"abfss://silver@<storage_account_name>.dfs.core.windows.net/<folder_name>/\"\n",
+					"\n",
+					"# Write DataFrame\n",
+					"df_new.write \\\n",
+					"    .mode(\"overwrite\") \\\n",
+					"    .format(\"parquet\") \\\n",
+					"    .save(silver_path)\n",
+					"\n",
+					"df_quantity = df_new.filter(df_new['quantity'] >= 0)\n",
+					"df = df.filter(df['quantity'] >= 0)"
+				],
+				"execution_count": null
 			},
 			{
 				"cell_type": "code",
@@ -88,7 +129,7 @@
 					"df = pd.read_csv(\"abfss://bronze@storagersales.dfs.core.windows.net/Orders-2026-12-17.csv\")\n",
 					""
 				],
-				"execution_count": 23
+				"execution_count": null
 			},
 			{
 				"cell_type": "code",
@@ -100,7 +141,7 @@
 					"df = spark.read.parquet(\"abfss://silver@storagersales.dfs.core.windows.net/part-00000-e179db5b-665e-4ff6-a31e-ee8f0aa33956-c000.snappy.parquet\")\n",
 					""
 				],
-				"execution_count": 24
+				"execution_count": null
 			}
 		]
 	}
