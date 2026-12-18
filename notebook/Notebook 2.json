@@ -17,7 +17,7 @@
 				"spark.dynamicAllocation.enabled": "true",
 				"spark.dynamicAllocation.minExecutors": "1",
 				"spark.dynamicAllocation.maxExecutors": "2",
-				"spark.autotune.trackingId": "32ec7e57-5757-4335-8d79-66c3da76f028"
+				"spark.autotune.trackingId": "357d3446-d6b5-42cb-a19d-9ea8d49af461"
 			}
 		},
 		"metadata": {
@@ -57,24 +57,88 @@
 					"import pandas as pd\n",
 					"df = pd.read_csv(\"abfss://bronze@storagersales.dfs.core.windows.net/Orders-2026-12-17.csv\")\n",
 					" \n",
+					"dataTprint(df.dtypes)\n",
+					" "
+				],
+				"execution_count": 32
+			},
+			{
+				"cell_type": "code",
+				"metadata": {
+					"collapsed": false
+				},
+				"source": [
+					"import pandas as pd\n",
+					"df = pd.read_csv(\"abfss://bronze@storagersales.dfs.core.windows.net/Orders-2026-12-17.csv\")\n",
+					" \n",
 					"display(df)\n",
-					"\n",
-					"print('Row count of Orders Data:', len(df))\n",
-					"duplicate_data = df.duplicated().any()\n",
-					"print(\"Number of duplicate data present: \", duplicate_data)\n",
 					"df_new = ''\n",
+					"print('Row count of Orders Data:', len(df))\n",
+					"\n",
+					"negative_rows = df[df[\"Quantity\"] <= 0]\n",
+					"\n",
+					"if not negative_rows.empty:\n",
+					"    print(\"Rows with negative values being removed:\\n\", negative_rows)\n",
+					"    \n",
+					"    df_new = df[df[\"Quantity\"] > 0]\n",
+					"    print(\"Row count after removing negative values:\", len(df_new))\n",
+					"else:\n",
+					"    print(\"No negative values present!\")\n",
+					"\n",
+					"duplicate_data = df_new.duplicated().any()\n",
+					"print(\"Number of duplicate data present: \", duplicate_data)\n",
+					"\n",
 					"# Display(\"df_new: \", df_new)\n",
 					"if duplicate_data:\n",
-					"     duplicate_rows = df[df.duplicated(keep=False)]\n",
-					"     print(\"Duplicate rows present in Order: \",duplicate_rows)\n",
-					"     df_new =df.drop_duplicates(subset=[\"OrderID\"],keep=\"first\")\n",
-					"     print('Row count of Orders Data in New Table:'len(df_new))\n",
-					"     print('New Table: ', df_new)\n",
+					"    # 1. Show ONLY the duplicate rows that will actually be dropped (excludes original & NaN rows)\n",
+					"    rows_to_drop = df_new[df_new.duplicated(subset=[\"OrderID\"], keep=\"first\") & df_new[\"OrderID\"].notna()]\n",
+					"    print(\"Duplicate rows being removed:\\n\", rows_to_drop)\n",
+					"\n",
+					"    # 2. Keep the original (first) OrderID row and all NaN/blank OrderID rows\n",
+					"    mask = ~df_new.duplicated(subset=[\"OrderID\"], keep=\"first\") | df_new[\"OrderID\"].isna()\n",
+					"    df_new = df_new[mask]\n",
+					"\n",
+					"    print(\"Row count of Orders Data in New Table:\", len(df_new))\n",
+					"    print(\"New Table:\\n\", df_new)\n",
+					"\n",
 					"else:\n",
-					"     print(\"No Duplicate's Present!!\")\n",
-					" \n",
+					"    print(\"No Duplicate's Present!!\")\n",
+					"\n",
+					"rows_with_null = df_new[df_new[[\"CustomerID\", \"ProductID\"]].isna().any(axis=1)]\n",
+					"\n",
+					"if not rows_with_null.empty:\n",
+					"    print(\"Rows with null values in CustomerID or ProductID:\\n\", rows_with_null)\n",
+					"    \n",
+					"    # Remove rows where either CustomerID or ProductID is null\n",
+					"    df_new = df_new.dropna(subset=[\"CustomerID\", \"ProductID\"])\n",
+					"    print(\"Row count after removing nulls:\", len(df_new))\n",
+					"else:\n",
+					"    print(\"No null values present in CustomerID or ProductID!\")\n",
+					"\n",
+					"df_new[\"OrderDate\"] = pd.to_datetime(df_new[\"OrderDate\"], errors=\"coerce\")\n",
 					"\n",
 					"\n",
+					"today = pd.Timestamp.today().normalize()\n",
+					"\n",
+					"future_orders = df_new[df_new[\"OrderDate\"] > today]\n",
+					"\n",
+					"if not future_orders.empty:\n",
+					"    print(\"Rows with future order dates being removed:\\n\", future_orders)\n",
+					"    \n",
+					"    df_new = df_new[df_new[\"OrderDate\"] <= today]\n",
+					"    print(\"Row count after removing future orders:\", len(df_new))\n",
+					"else:\n",
+					"    print(\"No future order dates present!\")\n",
+					""
+				],
+				"execution_count": 31
+			},
+			{
+				"cell_type": "code",
+				"metadata": {
+					"collapsed": false
+				},
+				"source": [
 					"# file_path = \"abfss://silver@storagersales.dfs.core.windows.net/Orders-remove-2026-12-18\"\n",
 					"\n",
 					"# df_new.write \\\n",
@@ -90,7 +154,7 @@
 					"\n",
 					"# df = df.filter(df['quantity'] >= 0)"
 				],
-				"execution_count": 7
+				"execution_count": 8
 			},
 			{
 				"cell_type": "code",
