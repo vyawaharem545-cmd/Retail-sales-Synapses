@@ -17,7 +17,7 @@
 				"spark.dynamicAllocation.enabled": "true",
 				"spark.dynamicAllocation.minExecutors": "1",
 				"spark.dynamicAllocation.maxExecutors": "2",
-				"spark.autotune.trackingId": "c0e75b54-6a81-4b57-bc16-b202f088d20b"
+				"spark.autotune.trackingId": "cfafcafe-93ec-4db4-999e-062149cab674"
 			}
 		},
 		"metadata": {
@@ -60,7 +60,7 @@
 					"display(df)\n",
 					"\n",
 					"print(len(df))\n",
-					"duplicate_data = duplicated_data.any()\n",
+					"duplicate_data = df.duplicated().any()\n",
 					"# display(df_new)\n",
 					"if duplicate_data:\n",
 					"    double_row = df[df.duplicated(keep=False)]\n",
@@ -70,10 +70,10 @@
 					"else:\n",
 					"    print(\"No Duplicate's\")\n",
 					"\n",
-					"\n",
+					"print(len(df))\n",
 					""
 				],
-				"execution_count": 54
+				"execution_count": 3
 			},
 			{
 				"cell_type": "code",
