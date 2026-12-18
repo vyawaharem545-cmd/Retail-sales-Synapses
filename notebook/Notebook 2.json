@@ -17,7 +17,7 @@
 				"spark.dynamicAllocation.enabled": "true",
 				"spark.dynamicAllocation.minExecutors": "1",
 				"spark.dynamicAllocation.maxExecutors": "2",
-				"spark.autotune.trackingId": "45ff236e-146b-4b0b-bdd1-571848c73528"
+				"spark.autotune.trackingId": "c0e75b54-6a81-4b57-bc16-b202f088d20b"
 			}
 		},
 		"metadata": {
@@ -73,7 +73,7 @@
 					"\n",
 					""
 				],
-				"execution_count": 53
+				"execution_count": 54
 			},
 			{
 				"cell_type": "code",
