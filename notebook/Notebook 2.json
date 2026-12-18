@@ -17,7 +17,7 @@
 				"spark.dynamicAllocation.enabled": "true",
 				"spark.dynamicAllocation.minExecutors": "1",
 				"spark.dynamicAllocation.maxExecutors": "2",
-				"spark.autotune.trackingId": "3dbe5b9e-7215-4189-81a2-d98ea01b955c"
+				"spark.autotune.trackingId": "45ff236e-146b-4b0b-bdd1-571848c73528"
 			}
 		},
 		"metadata": {
@@ -54,11 +54,47 @@
 					"collapsed": false
 				},
 				"source": [
+					"import pandas as pd\n",
+					"df = pd.read_csv(\"abfss://bronze@storagersales.dfs.core.windows.net/Orders-2026-12-17.csv\")\n",
+					" \n",
+					"display(df)\n",
+					"\n",
+					"print(len(df))\n",
+					"duplicate_data = duplicated_data.any()\n",
+					"# display(df_new)\n",
+					"if duplicate_data:\n",
+					"    double_row = df[df.duplicated(keep=False)]\n",
+					"    print(double_row)\n",
+					"    df_new =df.drop_duplicates()\n",
+					"    print(df_new)\n",
+					"else:\n",
+					"    print(\"No Duplicate's\")\n",
+					"\n",
+					"\n",
+					""
+				],
+				"execution_count": 53
+			},
+			{
+				"cell_type": "code",
+				"source": [
+					"import pandas as pd\n",
+					"df = pd.read_csv(\"abfss://bronze@storagersales.dfs.core.windows.net/Orders-2026-12-17.csv\")\n",
+					""
+				],
+				"execution_count": null
+			},
+			{
+				"cell_type": "code",
+				"metadata": {
+					"collapsed": false
+				},
+				"source": [
 					"from pyspark.sql import SparkSession\n",
 					"df = spark.read.parquet(\"abfss://silver@storagersales.dfs.core.windows.net/part-00000-e179db5b-665e-4ff6-a31e-ee8f0aa33956-c000.snappy.parquet\")\n",
 					""
 				],
-				"execution_count": 1
+				"execution_count": null
 			}
 		]
 	}
