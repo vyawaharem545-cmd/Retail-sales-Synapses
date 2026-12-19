@@ -17,7 +17,7 @@
 				"spark.dynamicAllocation.enabled": "true",
 				"spark.dynamicAllocation.minExecutors": "1",
 				"spark.dynamicAllocation.maxExecutors": "2",
-				"spark.autotune.trackingId": "357d3446-d6b5-42cb-a19d-9ea8d49af461"
+				"spark.autotune.trackingId": "3d57fbb3-ebbd-404b-a344-7ee5b7462a1b"
 			}
 		},
 		"metadata": {
@@ -50,6 +50,23 @@
 		"cells": [
 			{
 				"cell_type": "code",
+				"source": [
+					"storage_options = {\n",
+					"    \"account_name\": \"storagersales\",\n",
+					"    \"account_key\": \" \"\n",
+					"}\n",
+					"\n",
+					"# Save as CSV\n",
+					"df.to_csv(\n",
+					"    \"abfs://silver/cleaned_data.csv\",\n",
+					"    index=False,\n",
+					"    storage_options=storage_options\n",
+					")"
+				],
+				"execution_count": 3
+			},
+			{
+				"cell_type": "code",
 				"metadata": {
 					"collapsed": false
 				},
@@ -58,9 +75,15 @@
 					"df = pd.read_csv(\"abfss://bronze@storagersales.dfs.core.windows.net/Orders-2026-12-17.csv\")\n",
 					" \n",
 					"dataTprint(df.dtypes)\n",
-					" "
+					"file_path = \"abfss://silver@storagersales.dfs.core.windows.net/cleaned_orders.csv/\"\n",
+					"\n",
+					"# Save as Delta (recommended for Medallion architecture) or Parquet/CSV\n",
+					"df.write \\\n",
+					"  .format(\"delta\") \\\n",
+					"  .mode(\"overwrite\") \\\n",
+					"  .save(silver_path) "
 				],
-				"execution_count": 32
+				"execution_count": 4
 			},
 			{
 				"cell_type": "code",
