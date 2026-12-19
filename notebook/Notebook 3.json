@@ -1,0 +1,106 @@
+{
+	"name": "Notebook 3",
+	"properties": {
+		"nbformat": 4,
+		"nbformat_minor": 2,
+		"bigDataPool": {
+			"referenceName": "apachespark1",
+			"type": "BigDataPoolReference"
+		},
+		"sessionProperties": {
+			"driverMemory": "28g",
+			"driverCores": 4,
+			"executorMemory": "28g",
+			"executorCores": 4,
+			"numExecutors": 1,
+			"conf": {
+				"spark.dynamicAllocation.enabled": "true",
+				"spark.dynamicAllocation.minExecutors": "1",
+				"spark.dynamicAllocation.maxExecutors": "2",
+				"spark.autotune.trackingId": "6d84af55-4978-4678-bf75-74999ce3ac0e"
+			}
+		},
+		"metadata": {
+			"saveOutput": true,
+			"enableDebugMode": false,
+			"kernelspec": {
+				"name": "synapse_pyspark",
+				"display_name": "Synapse PySpark"
+			},
+			"language_info": {
+				"name": "python"
+			},
+			"a365ComputeOptions": {
+				"id": "/subscriptions/731932d7-8279-4171-94c4-907fdf23bed6/resourceGroups/az_cp_resource/providers/Microsoft.Synapse/workspaces/az-cp-worksynapse/bigDataPools/apachespark1",
+				"name": "apachespark1",
+				"type": "Spark",
+				"endpoint": "https://az-cp-worksynapse.dev.azuresynapse.net/livyApi/versions/2019-11-01-preview/sparkPools/apachespark1",
+				"auth": {
+					"type": "AAD",
+					"authResource": "https://dev.azuresynapse.net"
+				},
+				"sparkVersion": "3.5",
+				"nodeCount": 10,
+				"cores": 4,
+				"memory": 28,
+				"automaticScaleJobs": true
+			},
+			"sessionKeepAliveTimeout": 30
+		},
+		"cells": [
+			{
+				"cell_type": "code",
+				"metadata": {
+					"collapsed": false
+				},
+				"source": [
+					"#\n",
+					"\n",
+					"rows_with_null = df[df[[\"CustomerName\", \"City\"]].isna().any(axis=1)]\n",
+					"df_new = ''\n",
+					"if not rows_with_null.empty:\n",
+					"    print(\"Rows with null values in CustomerName or City:\\n\", rows_with_null)\n",
+					"    \n",
+					"    # Remove rows where either CustomerName or City is null\n",
+					"    df_new = df.dropna(subset=[\"CustomerName\", \"City\"])\n",
+					"    print(\"Row count after removing nulls:\", len(df_new))\n",
+					"    display(df_new)\n",
+					"else:\n",
+					"    print(\"No null values present in CustomerName or City!\")\n",
+					"print(\"df \\n\", df)\n",
+					""
+				],
+				"execution_count": 22
+			},
+			{
+				"cell_type": "code",
+				"metadata": {
+					"collapsed": false
+				},
+				"source": [
+					"import pandas as pd\n",
+					"df = pd.read_csv(\"abfss://bronze@storagersales.dfs.core.windows.net/Customers-2026-12-19.csv\")\n",
+					"display (df)\n",
+					"\n",
+					""
+				],
+				"execution_count": 19
+			},
+			{
+				"cell_type": "code",
+				"source": [
+					"\n",
+					"\n",
+					"\n",
+					"# from pyspark.sql import SparkSession\n",
+					"\n",
+					"# from pyspark.sql.functions import col\n",
+					"\n",
+					"# valid_df = df.filter((col(\"City\").isNull())&(col(\"CustomerName\").isNull()))\n",
+					"# print(valid_df)"
+				],
+				"execution_count": null
+			}
+		]
+	}
+}
