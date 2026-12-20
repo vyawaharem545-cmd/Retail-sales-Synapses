@@ -1,0 +1,103 @@
+{
+	"name": "Notebook 4",
+	"properties": {
+		"nbformat": 4,
+		"nbformat_minor": 2,
+		"bigDataPool": {
+			"referenceName": "apachespark1",
+			"type": "BigDataPoolReference"
+		},
+		"sessionProperties": {
+			"driverMemory": "28g",
+			"driverCores": 4,
+			"executorMemory": "28g",
+			"executorCores": 4,
+			"numExecutors": 1,
+			"conf": {
+				"spark.dynamicAllocation.enabled": "true",
+				"spark.dynamicAllocation.minExecutors": "1",
+				"spark.dynamicAllocation.maxExecutors": "2",
+				"spark.autotune.trackingId": "a2161808-7b83-48da-88dc-fe9faba201b8"
+			}
+		},
+		"metadata": {
+			"saveOutput": true,
+			"enableDebugMode": false,
+			"kernelspec": {
+				"name": "synapse_pyspark",
+				"display_name": "Synapse PySpark"
+			},
+			"language_info": {
+				"name": "python"
+			},
+			"a365ComputeOptions": {
+				"id": "/subscriptions/731932d7-8279-4171-94c4-907fdf23bed6/resourceGroups/az_cp_resource/providers/Microsoft.Synapse/workspaces/az-cp-worksynapse/bigDataPools/apachespark1",
+				"name": "apachespark1",
+				"type": "Spark",
+				"endpoint": "https://az-cp-worksynapse.dev.azuresynapse.net/livyApi/versions/2019-11-01-preview/sparkPools/apachespark1",
+				"auth": {
+					"type": "AAD",
+					"authResource": "https://dev.azuresynapse.net"
+				},
+				"sparkVersion": "3.5",
+				"nodeCount": 10,
+				"cores": 4,
+				"memory": 28,
+				"automaticScaleJobs": true
+			},
+			"sessionKeepAliveTimeout": 30
+		},
+		"cells": [
+			{
+				"cell_type": "code",
+				"source": [
+					"file_path = \"abfss://silver@storagersales.dfs.core.windows.net/Payments\"\n",
+					"\n",
+					"df_new.write \\\n",
+					"    .mode(\"overwrite\") \\\n",
+					"    .option(\"header\", \"true\") \\\n",
+					"    .format(\"csv\") \\\n",
+					"    .save(file_path)"
+				],
+				"execution_count": 1
+			},
+			{
+				"cell_type": "code",
+				"metadata": {
+					"collapsed": false
+				},
+				"source": [
+					"import pandas as pd\n",
+					"\n",
+					"df = pd.read_csv(\"abfss://bronze@storagersales.dfs.core.windows.net/Payments-2026-12-19.csv\")\n",
+					"df = df.drop(\"_rescued_data\", axis=1)\n",
+					"df_new = ''\n",
+					"print(\"Unrefine table: \\n\", df)\n",
+					"\n",
+					"#Remove records where Payment ID is Null\n",
+					"df_new = df.dropna(subset=['PaymentID'])\n",
+					"print(\"After removing null Payment ID \\n\", df_new)\n",
+					"df_new = df_new.drop_duplicates(subset=['PaymentID'], keep=\"first\")\n",
+					"print(\"After removing duplicates \\n\", df_new)\n",
+					"df_new[\"PaymentMode\"] = df_new[\"PaymentMode\"].replace({\n",
+					"    \"credit card\": \"Credit Card\",\n",
+					"    \"CREDIT CARD\": \"Credit Card\",\n",
+					"    \"Credit Card\": \"Credit Card\",\n",
+					"    \"Credit card\": \"Credit Card\",\n",
+					"    \"credit Card\": \"Credit Card\",\n",
+					"    \"card\": \"CARD\",\n",
+					"    \"CARD\": \"CARD\",\n",
+					"    \"Card\": \"CARD\"\n",
+					"})\n",
+					"print(\"After Standadizing Payment Mode \\n\", df_new)\n",
+					"\n",
+					"df_new = df_new[pd.to_numeric(df_new[\"Amount\"], errors='coerce')>0]\n",
+					"print(\"After removing negative amount \\n\", df_new)\n",
+					"\n",
+					"print(\"Table with Filtered record \\n\", df_new)"
+				],
+				"execution_count": 4
+			}
+		]
+	}
+}
