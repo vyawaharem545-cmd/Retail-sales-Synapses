@@ -1,0 +1,206 @@
+{
+	"name": "Notebook 2",
+	"properties": {
+		"nbformat": 4,
+		"nbformat_minor": 2,
+		"bigDataPool": {
+			"referenceName": "apachespark1",
+			"type": "BigDataPoolReference"
+		},
+		"sessionProperties": {
+			"driverMemory": "28g",
+			"driverCores": 4,
+			"executorMemory": "28g",
+			"executorCores": 4,
+			"numExecutors": 1,
+			"runAsWorkspaceSystemIdentity": false,
+			"conf": {
+				"spark.dynamicAllocation.enabled": "true",
+				"spark.dynamicAllocation.minExecutors": "1",
+				"spark.dynamicAllocation.maxExecutors": "2",
+				"spark.autotune.trackingId": "084cce65-4f8b-45dc-b10c-75822eee1b41"
+			}
+		},
+		"metadata": {
+			"saveOutput": true,
+			"enableDebugMode": false,
+			"language_info": {
+				"name": "python"
+			},
+			"a365ComputeOptions": {
+				"id": "/subscriptions/731932d7-8279-4171-94c4-907fdf23bed6/resourceGroups/az_cp_resource/providers/Microsoft.Synapse/workspaces/az-cp-worksynapse/bigDataPools/apachespark1",
+				"name": "apachespark1",
+				"type": "Spark",
+				"endpoint": "https://az-cp-worksynapse.dev.azuresynapse.net/livyApi/versions/2019-11-01-preview/sparkPools/apachespark1",
+				"auth": {
+					"type": "AAD",
+					"authResource": "https://dev.azuresynapse.net",
+					"authHeader": null
+				},
+				"sparkVersion": "3.5",
+				"nodeCount": 10,
+				"cores": 4,
+				"memory": 28,
+				"extraHeader": null
+			},
+			"sessionKeepAliveTimeout": 30
+		},
+		"cells": [
+			{
+				"cell_type": "code",
+				"metadata": {
+					"collapsed": false
+				},
+				"source": [
+					"import pandas as pd\n",
+					"df = pd.read_csv(\"abfss://bronze@storagersales.dfs.core.windows.net/Orders-2026-12-17.csv\")\n",
+					" \n",
+					"dataTprint(df.dtypes)\n",
+					" "
+				],
+				"execution_count": 32
+			},
+			{
+				"cell_type": "code",
+				"metadata": {
+					"collapsed": false
+				},
+				"source": [
+					"import pandas as pd\n",
+					"df = pd.read_csv(\"abfss://bronze@storagersales.dfs.core.windows.net/Orders-2026-12-17.csv\")\n",
+					" \n",
+					"display(df)\n",
+					"df_new = ''\n",
+					"print('Row count of Orders Data:', len(df))\n",
+					"\n",
+					"negative_rows = df[df[\"Quantity\"] <= 0]\n",
+					"\n",
+					"if not negative_rows.empty:\n",
+					"    print(\"Rows with negative values being removed:\\n\", negative_rows)\n",
+					"    \n",
+					"    df_new = df[df[\"Quantity\"] > 0]\n",
+					"    print(\"Row count after removing negative values:\", len(df_new))\n",
+					"else:\n",
+					"    print(\"No negative values present!\")\n",
+					"\n",
+					"duplicate_data = df_new.duplicated().any()\n",
+					"print(\"Number of duplicate data present: \", duplicate_data)\n",
+					"\n",
+					"# Display(\"df_new: \", df_new)\n",
+					"if duplicate_data:\n",
+					"    # 1. Show ONLY the duplicate rows that will actually be dropped (excludes original & NaN rows)\n",
+					"    rows_to_drop = df_new[df_new.duplicated(subset=[\"OrderID\"], keep=\"first\") & df_new[\"OrderID\"].notna()]\n",
+					"    print(\"Duplicate rows being removed:\\n\", rows_to_drop)\n",
+					"\n",
+					"    # 2. Keep the original (first) OrderID row and all NaN/blank OrderID rows\n",
+					"    mask = ~df_new.duplicated(subset=[\"OrderID\"], keep=\"first\") | df_new[\"OrderID\"].isna()\n",
+					"    df_new = df_new[mask]\n",
+					"\n",
+					"    print(\"Row count of Orders Data in New Table:\", len(df_new))\n",
+					"    print(\"New Table:\\n\", df_new)\n",
+					"\n",
+					"else:\n",
+					"    print(\"No Duplicate's Present!!\")\n",
+					"\n",
+					"rows_with_null = df_new[df_new[[\"CustomerID\", \"ProductID\"]].isna().any(axis=1)]\n",
+					"\n",
+					"if not rows_with_null.empty:\n",
+					"    print(\"Rows with null values in CustomerID or ProductID:\\n\", rows_with_null)\n",
+					"    \n",
+					"    # Remove rows where either CustomerID or ProductID is null\n",
+					"    df_new = df_new.dropna(subset=[\"CustomerID\", \"ProductID\"])\n",
+					"    print(\"Row count after removing nulls:\", len(df_new))\n",
+					"else:\n",
+					"    print(\"No null values present in CustomerID or ProductID!\")\n",
+					"\n",
+					"df_new[\"OrderDate\"] = pd.to_datetime(df_new[\"OrderDate\"], errors=\"coerce\")\n",
+					"\n",
+					"\n",
+					"today = pd.Timestamp.today().normalize()\n",
+					"\n",
+					"future_orders = df_new[df_new[\"OrderDate\"] > today]\n",
+					"\n",
+					"if not future_orders.empty:\n",
+					"    print(\"Rows with future order dates being removed:\\n\", future_orders)\n",
+					"    \n",
+					"    df_new = df_new[df_new[\"OrderDate\"] <= today]\n",
+					"    print(\"Row count after removing future orders:\", len(df_new))\n",
+					"else:\n",
+					"    print(\"No future order dates present!\")\n",
+					""
+				],
+				"execution_count": 31
+			},
+			{
+				"cell_type": "code",
+				"metadata": {
+					"collapsed": false
+				},
+				"source": [
+					"# file_path = \"abfss://silver@storagersales.dfs.core.windows.net/Orders-remove-2026-12-18\"\n",
+					"\n",
+					"# df_new.write \\\n",
+					"#     .mode(\"overwrite\") \\\n",
+					"#     .option(\"header\", \"true\") \\\n",
+					"#     .format(\"csv\") \\\n",
+					"#     .save(file_path)\n",
+					"\n",
+					"# df= df.drop(column=[\"_rescued_data\"])\n",
+					"\n",
+					"# df_new =df.dropna()\n",
+					"# display(df_new)\n",
+					"\n",
+					"# df = df.filter(df['quantity'] >= 0)"
+				],
+				"execution_count": 8
+			},
+			{
+				"cell_type": "code",
+				"source": [
+					"silver_path = \"abfss://silver@storagersales.dfs.core.windows.net/Orders-remove-2026-12-18\"\n",
+					"\n",
+					"df_new.write \\\n",
+					"    .mode(\"overwrite\") \\\n",
+					"    .option(\"header\", \"true\") \\\n",
+					"    .format(\"csv\") \\\n",
+					"    .save(silver_path)"
+				]
+			},
+			{
+				"cell_type": "code",
+				"source": [
+					"# Define destination path\n",
+					"silver_path = \"abfss://silver@<storage_account_name>.dfs.core.windows.net/<folder_name>/\"\n",
+					"\n",
+					"# Write DataFrame\n",
+					"df_new.write \\\n",
+					"    .mode(\"overwrite\") \\\n",
+					"    .format(\"parquet\") \\\n",
+					"    .save(silver_path)\n",
+					"\n",
+					"df_quantity = df_new.filter(df_new['quantity'] >= 0)\n",
+					"df = df.filter(df['quantity'] >= 0)"
+				]
+			},
+			{
+				"cell_type": "code",
+				"source": [
+					"import pandas as pd\n",
+					"df = pd.read_csv(\"abfss://bronze@storagersales.dfs.core.windows.net/Orders-2026-12-17.csv\")\n",
+					""
+				]
+			},
+			{
+				"cell_type": "code",
+				"metadata": {
+					"collapsed": false
+				},
+				"source": [
+					"from pyspark.sql import SparkSession\n",
+					"df = spark.read.parquet(\"abfss://silver@storagersales.dfs.core.windows.net/part-00000-e179db5b-665e-4ff6-a31e-ee8f0aa33956-c000.snappy.parquet\")\n",
+					""
+				]
+			}
+		]
+	}
+}

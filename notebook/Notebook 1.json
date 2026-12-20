@@ -1,0 +1,97 @@
+{
+	"name": "Notebook 1",
+	"properties": {
+		"nbformat": 4,
+		"nbformat_minor": 2,
+		"bigDataPool": {
+			"referenceName": "apachespark1",
+			"type": "BigDataPoolReference"
+		},
+		"sessionProperties": {
+			"driverMemory": "28g",
+			"driverCores": 4,
+			"executorMemory": "28g",
+			"executorCores": 4,
+			"numExecutors": 1,
+			"runAsWorkspaceSystemIdentity": false,
+			"conf": {
+				"spark.dynamicAllocation.enabled": "true",
+				"spark.dynamicAllocation.minExecutors": "1",
+				"spark.dynamicAllocation.maxExecutors": "2",
+				"spark.autotune.trackingId": "3ce4bd70-0960-46e6-9e9a-43c6188d710b"
+			}
+		},
+		"metadata": {
+			"saveOutput": true,
+			"enableDebugMode": false,
+			"language_info": {
+				"name": "python"
+			},
+			"a365ComputeOptions": {
+				"id": "/subscriptions/731932d7-8279-4171-94c4-907fdf23bed6/resourceGroups/az_cp_resource/providers/Microsoft.Synapse/workspaces/az-cp-worksynapse/bigDataPools/apachespark1",
+				"name": "apachespark1",
+				"type": "Spark",
+				"endpoint": "https://az-cp-worksynapse.dev.azuresynapse.net/livyApi/versions/2019-11-01-preview/sparkPools/apachespark1",
+				"auth": {
+					"type": "AAD",
+					"authResource": "https://dev.azuresynapse.net",
+					"authHeader": null
+				},
+				"sparkVersion": "3.5",
+				"nodeCount": 10,
+				"cores": 4,
+				"memory": 28,
+				"extraHeader": null
+			},
+			"sessionKeepAliveTimeout": 30
+		},
+		"cells": [
+			{
+				"cell_type": "code",
+				"source": [
+					"# Data clean\n",
+					"import pandas as pd\n",
+					"df =pd.read_csv('abfss://storagersales.dfs.core.windows.net/bronze/Customers.csv')\n",
+					"city_to_state={\n",
+					"    'Mumbai': 'MH',\n",
+					"    'Pune': 'MH',\n",
+					"    'Delhi': 'DL',\n",
+					"    'Bengaluru': 'KA'\n",
+					"}\n",
+					"df['State'] = df['City'].map(city_to_state).fillna(df['State'])\n",
+					"print(df)\n",
+					"# Create and update changes\n",
+					"spark_df = spark.createDataFrame(df)\n",
+					"\n",
+					"spark_df.coalesce(1).write \\\n",
+					"    .mode(\"overwrite\") \\\n",
+					"    .option(\"header\", \"true\") \\\n",
+					"    .csv(\"abfss://silver@storagersales.dfs.core.windows.net/Customers_cleansed\")"
+				],
+				"execution_count": 12
+			},
+			{
+				"cell_type": "code",
+				"source": [
+					"import pandas as pd\n",
+					"df =pd.read_csv('abfss://bronze@storagersales.dfs.core.windows.net/Output/Customers.csv')\n",
+					"city_to_state={\n",
+					"    'Mumbai': 'MH',\n",
+					"    'Pune': 'MH',\n",
+					"    'Delhi': 'DL',\n",
+					"    'Bengaluru': 'KA'\n",
+					"}\n",
+					"df['State'] = df['City'].map(city_to_state).fillna(df['State'])\n",
+					"print(df)"
+				],
+				"execution_count": 13
+			},
+			{
+				"cell_type": "code",
+				"source": [
+					""
+				]
+			}
+		]
+	}
+}
