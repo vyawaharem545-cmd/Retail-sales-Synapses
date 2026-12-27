@@ -1,0 +1,24 @@
+{
+	"name": "Trigger_hc9",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Stopped",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "CopyPipeline_hc9",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "ScheduleTrigger",
+		"typeProperties": {
+			"recurrence": {
+				"frequency": "Hour",
+				"interval": 24,
+				"startTime": "2026-12-27T08:14:00Z",
+				"timeZone": "UTC"
+			}
+		}
+	}
+}
