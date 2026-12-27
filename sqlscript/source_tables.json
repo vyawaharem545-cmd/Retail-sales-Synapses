@@ -1,0 +1,17 @@
+{
+	"name": "source_tables",
+	"properties": {
+		"content": {
+			"query": "-- Azure SQL Database source tables\nCREATE SCHEMA src;\nGO\nCREATE TABLE src.orders(order_id NVARCHAR(20), customer_id NVARCHAR(20), product_id NVARCHAR(20), store_id NVARCHAR(10),\n  quantity INT, unit_price DECIMAL(12,2), order_status NVARCHAR(20), order_ts DATETIME2, updated_at DATETIME2, coupon_code NVARCHAR(20) NULL);\nCREATE TABLE src.payments(payment_id NVARCHAR(20), order_id NVARCHAR(20), payment_mode NVARCHAR(30), payment_date DATE, amount DECIMAL(12,2), updated_at DATETIME2);\nCREATE TABLE src.returns(return_id NVARCHAR(20), order_id NVARCHAR(20), return_qty INT, return_date DATE, updated_at DATETIME2);\n",
+			"metadata": {
+				"language": "sql"
+			},
+			"currentConnection": {
+				"databaseName": "master",
+				"poolName": "Built-in"
+			},
+			"resultLimit": 5000
+		},
+		"type": "SqlQuery"
+	}
+}

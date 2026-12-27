@@ -1,0 +1,57 @@
+{
+	"name": "send_events",
+	"properties": {
+		"description": "NEW P2",
+		"nbformat": 4,
+		"nbformat_minor": 2,
+		"sessionProperties": {
+			"driverMemory": "28g",
+			"driverCores": 4,
+			"executorMemory": "28g",
+			"executorCores": 4,
+			"numExecutors": 2,
+			"conf": {
+				"spark.dynamicAllocation.enabled": "false",
+				"spark.dynamicAllocation.minExecutors": "2",
+				"spark.dynamicAllocation.maxExecutors": "2",
+				"spark.autotune.trackingId": "91fdd9d4-78f5-476b-8606-6c4a79ea4f53"
+			}
+		},
+		"metadata": {
+			"saveOutput": true,
+			"enableDebugMode": false,
+			"kernelspec": {
+				"name": "synapse_pyspark",
+				"display_name": "python"
+			},
+			"language_info": {
+				"name": "python"
+			},
+			"sessionKeepAliveTimeout": 30
+		},
+		"cells": [
+			{
+				"cell_type": "code",
+				"source": [
+					"\"\"\"Usage: python send_events.py --batch 1   Env: EVENTHUB_CONNECTION (from Key Vault, never commit it).\"\"\"\n",
+					"import argparse, os\n",
+					"from pathlib import Path\n",
+					"from azure.eventhub import EventHubProducerClient, EventData\n",
+					"\n",
+					"ap = argparse.ArgumentParser(); ap.add_argument(\"--batch\", type=int, choices=[1,2,3], required=True)\n",
+					"f = Path(__file__).resolve().parent.parent / \"data\" / f\"batch{ap.parse_args().batch}\" / \"clickstream.jsonl\"\n",
+					"with EventHubProducerClient.from_connection_string(os.environ[\"EVENTHUB_CONNECTION\"], eventhub_name=\"clickstream\") as client:\n",
+					"    lines = f.read_text().splitlines()\n",
+					"    for i in range(0, len(lines), 100):\n",
+					"        batch = client.create_batch()\n",
+					"        for line in lines[i:i+100]:\n",
+					"            batch.add(EventData(line))\n",
+					"        client.send_batch(batch)\n",
+					"print(\"sent\", len(lines))\n",
+					""
+				],
+				"execution_count": null
+			}
+		]
+	}
+}

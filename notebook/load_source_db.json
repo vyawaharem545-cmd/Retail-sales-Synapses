@@ -1,0 +1,64 @@
+{
+	"name": "load_source_db",
+	"properties": {
+		"description": "NEW P2",
+		"nbformat": 4,
+		"nbformat_minor": 2,
+		"sessionProperties": {
+			"driverMemory": "28g",
+			"driverCores": 4,
+			"executorMemory": "28g",
+			"executorCores": 4,
+			"numExecutors": 2,
+			"conf": {
+				"spark.dynamicAllocation.enabled": "false",
+				"spark.dynamicAllocation.minExecutors": "2",
+				"spark.dynamicAllocation.maxExecutors": "2",
+				"spark.autotune.trackingId": "b265ce34-5d13-4630-8b6d-102302d130fc"
+			}
+		},
+		"metadata": {
+			"saveOutput": true,
+			"enableDebugMode": false,
+			"kernelspec": {
+				"name": "synapse_pyspark",
+				"display_name": "python"
+			},
+			"language_info": {
+				"name": "python"
+			},
+			"sessionKeepAliveTimeout": 30
+		},
+		"cells": [
+			{
+				"cell_type": "code",
+				"source": [
+					"\"\"\"Append one batch's SQL-source rows. Usage: python load_source_db.py --batch 1\n",
+					"Env: SQL_SERVER (name.database.windows.net), SQL_DB. Sign in with `az login` first.\"\"\"\n",
+					"import argparse, csv, os, struct\n",
+					"from pathlib import Path\n",
+					"import pyodbc\n",
+					"from azure.identity import DefaultAzureCredential\n",
+					"\n",
+					"ap = argparse.ArgumentParser(); ap.add_argument(\"--batch\", type=int, choices=[1,2,3], required=True)\n",
+					"day = ap.parse_args().batch\n",
+					"token = DefaultAzureCredential().get_token(\"https://database.windows.net/.default\").token.encode(\"utf-16-le\")\n",
+					"con = pyodbc.connect(f\"Driver={{ODBC Driver 18 for SQL Server}};Server={os.environ['SQL_SERVER']};Database={os.environ['SQL_DB']};Encrypt=yes\",\n",
+					"                     attrs_before={1256: struct.pack(f\"<I{len(token)}s\", len(token), token)})\n",
+					"cur = con.cursor(); cur.fast_executemany = True\n",
+					"folder = Path(__file__).resolve().parent.parent / \"data\" / f\"batch{day}\"\n",
+					"for table in (\"orders\", \"payments\", \"returns\"):\n",
+					"    with open(folder / f\"{table}.csv\", encoding=\"utf-8\") as f:\n",
+					"        rows = list(csv.DictReader(f))\n",
+					"    cols = list(rows[0])\n",
+					"    sql = f\"INSERT INTO src.{table} ({','.join(cols)}) VALUES ({','.join('?'*len(cols))})\"\n",
+					"    cur.executemany(sql, [[r[c] or None for c in cols] for r in rows])\n",
+					"    print(table, len(rows))\n",
+					"con.commit()  # run each day once\n",
+					""
+				],
+				"execution_count": null
+			}
+		]
+	}
+}

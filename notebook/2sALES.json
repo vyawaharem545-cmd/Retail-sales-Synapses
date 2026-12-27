@@ -1,5 +1,5 @@
 {
-	"name": "Notebook 2",
+	"name": "2sALES",
 	"properties": {
 		"nbformat": 4,
 		"nbformat_minor": 2,
@@ -18,12 +18,16 @@
 				"spark.dynamicAllocation.enabled": "true",
 				"spark.dynamicAllocation.minExecutors": "1",
 				"spark.dynamicAllocation.maxExecutors": "2",
-				"spark.autotune.trackingId": "084cce65-4f8b-45dc-b10c-75822eee1b41"
+				"spark.autotune.trackingId": "b160edda-0172-4c2e-880e-39f5a882edfb"
 			}
 		},
 		"metadata": {
 			"saveOutput": true,
 			"enableDebugMode": false,
+			"kernelspec": {
+				"name": "synapse_pyspark",
+				"display_name": "python"
+			},
 			"language_info": {
 				"name": "python"
 			},
@@ -34,14 +38,13 @@
 				"endpoint": "https://az-cp-worksynapse.dev.azuresynapse.net/livyApi/versions/2019-11-01-preview/sparkPools/apachespark1",
 				"auth": {
 					"type": "AAD",
-					"authResource": "https://dev.azuresynapse.net",
-					"authHeader": null
+					"authResource": "https://dev.azuresynapse.net"
 				},
 				"sparkVersion": "3.5",
 				"nodeCount": 10,
 				"cores": 4,
 				"memory": 28,
-				"extraHeader": null
+				"automaticScaleJobs": true
 			},
 			"sessionKeepAliveTimeout": 30
 		},
@@ -164,7 +167,8 @@
 					"    .option(\"header\", \"true\") \\\n",
 					"    .format(\"csv\") \\\n",
 					"    .save(silver_path)"
-				]
+				],
+				"execution_count": null
 			},
 			{
 				"cell_type": "code",
@@ -180,7 +184,8 @@
 					"\n",
 					"df_quantity = df_new.filter(df_new['quantity'] >= 0)\n",
 					"df = df.filter(df['quantity'] >= 0)"
-				]
+				],
+				"execution_count": null
 			},
 			{
 				"cell_type": "code",
@@ -188,7 +193,8 @@
 					"import pandas as pd\n",
 					"df = pd.read_csv(\"abfss://bronze@storagersales.dfs.core.windows.net/Orders-2026-12-17.csv\")\n",
 					""
-				]
+				],
+				"execution_count": null
 			},
 			{
 				"cell_type": "code",
@@ -199,7 +205,8 @@
 					"from pyspark.sql import SparkSession\n",
 					"df = spark.read.parquet(\"abfss://silver@storagersales.dfs.core.windows.net/part-00000-e179db5b-665e-4ff6-a31e-ee8f0aa33956-c000.snappy.parquet\")\n",
 					""
-				]
+				],
+				"execution_count": null
 			}
 		]
 	}
